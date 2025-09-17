@@ -2,8 +2,8 @@ import subprocess
 from pathlib import Path
 
 # Input/output directories
-input_dir = Path("/Data/shash/MU3D-Package/Videos")
-output_dir = Path("/Data/shash/dataset/videos")
+input_dir = Path("/Data/shash/MU3D-Package/videos_wmv")
+output_dir = Path("/Data/shash/MU3D-Package/videos_mp4")
 output_dir.mkdir(parents=True, exist_ok=True)
 
 # --- SETTINGS ---

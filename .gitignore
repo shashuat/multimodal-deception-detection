@@ -208,3 +208,7 @@ __marimo__/
 
 # ignore config file
 /config.py
+
+uv.lock
+pyproject.toml
+.python-version
