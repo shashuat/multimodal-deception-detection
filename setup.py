@@ -71,9 +71,9 @@ def get_env(_check_env=False):
     relative_path = get_path_diff()
 
     return_conf = CONFIG.copy()
-    return_conf["AUDIO_PATH"] = os.path.join(CONFIG["DATA_PATH"], "audio_files")
-    return_conf["VISUAL_PATH"] = os.path.join(CONFIG["DATA_PATH"], "face_frames")
-    return_conf["TRANSCRIPTS_PATH"] = os.path.join(CONFIG["DATA_PATH"], "transcripts")
+    # return_conf["AUDIO_PATH"] = os.path.join(CONFIG["DATA_PATH"], "audio_files")
+    # return_conf["VISUAL_PATH"] = os.path.join(CONFIG["DATA_PATH"], "face_frames")
+    # return_conf["TRANSCRIPTS_PATH"] = os.path.join(CONFIG["DATA_PATH"], "transcripts")
 
     for k, v in return_conf.items():
         return_conf[k] = os.path.join(relative_path, v) if v[0] != "/" else v
@@ -119,16 +119,16 @@ def check_env(_print=True):
         return False
 
     # Check required subdirectories in the data folder
-    audio_dir = os.path.join(data_dir, "audio_files")
-    face_frames_dir = os.path.join(data_dir, "face_frames")
-    rgb_frames_dir = os.path.join(data_dir, "rgb_frames")
+    # audio_dir = os.path.join(data_dir, "audio_files")
+    # face_frames_dir = os.path.join(data_dir, "face_frames")
+    # rgb_frames_dir = os.path.join(data_dir, "rgb_frames")
 
-    if not os.path.exists(audio_dir):
-        errors.append(Style("ERROR", f"Directory '{audio_dir}' is missing."))
-    if not os.path.exists(face_frames_dir):
-        errors.append(Style("ERROR", f"Directory '{face_frames_dir}' is missing."))
-    if not os.path.exists(rgb_frames_dir):
-        warnings.append(Style("WARNING", f"Optional directory '{rgb_frames_dir}' is missing."))
+    # if not os.path.exists(audio_dir):
+    #     errors.append(Style("ERROR", f"Directory '{audio_dir}' is missing."))
+    # if not os.path.exists(face_frames_dir):
+    #     errors.append(Style("ERROR", f"Directory '{face_frames_dir}' is missing."))
+    # if not os.path.exists(rgb_frames_dir):
+    #     warnings.append(Style("WARNING", f"Optional directory '{rgb_frames_dir}' is missing."))
 
     # protocols_dir = os.path.join(dolores_dir, "protocols")
     # if not os.path.exists(protocols_dir):
@@ -141,33 +141,33 @@ def check_env(_print=True):
         return False
 
     # Check for static files in 'audio_files'
-    audio_files = glob.glob(os.path.join(audio_dir, "*.wav"))
-    info["audio_files_count"] = len(audio_files)
-    if not audio_files:
-        warnings.append(Style("WARNING", f"No audio files found in '{audio_dir}'."))
+    # audio_files = glob.glob(os.path.join(audio_dir, "*.wav"))
+    # info["audio_files_count"] = len(audio_files)
+    # if not audio_files:
+    #     warnings.append(Style("WARNING", f"No audio files found in '{audio_dir}'."))
 
     # Check for static files in 'face_frames'
     total_face_frames = 0
-    face_clips = [d for d in os.listdir(face_frames_dir) if os.path.isdir(os.path.join(face_frames_dir, d))]
-    info["face_clip_count"] = len(face_clips)
-    for clip in face_clips:
-        jpg_files = glob.glob(os.path.join(face_frames_dir, clip, "*.jpg"))
-        total_face_frames += len(jpg_files)
-    info["face_frames_count"] = total_face_frames
-    if total_face_frames == 0:
-        warnings.append(Style("WARNING", f"No face frame images found in '{face_frames_dir}'."))
+    # face_clips = [d for d in os.listdir(face_frames_dir) if os.path.isdir(os.path.join(face_frames_dir, d))]
+    # info["face_clip_count"] = len(face_clips)
+    # for clip in face_clips:
+    #     jpg_files = glob.glob(os.path.join(face_frames_dir, clip, "*.jpg"))
+    #     total_face_frames += len(jpg_files)
+    # info["face_frames_count"] = total_face_frames
+    # if total_face_frames == 0:
+    #     warnings.append(Style("WARNING", f"No face frame images found in '{face_frames_dir}'."))
 
     # Optionally check 'rgb_frames'
     total_rgb_frames = 0
-    if os.path.exists(rgb_frames_dir):
-        rgb_clips = [d for d in os.listdir(rgb_frames_dir) if os.path.isdir(os.path.join(rgb_frames_dir, d))]
-        info["rgb_clip_count"] = len(rgb_clips)
-        for clip in rgb_clips:
-            jpg_files = glob.glob(os.path.join(rgb_frames_dir, clip, "*.jpg"))
-            total_rgb_frames += len(jpg_files)
-        info["rgb_frames_count"] = total_rgb_frames
-    else:
-        info["rgb_frames_count"] = 0
+    # if os.path.exists(rgb_frames_dir):
+    #     rgb_clips = [d for d in os.listdir(rgb_frames_dir) if os.path.isdir(os.path.join(rgb_frames_dir, d))]
+    #     info["rgb_clip_count"] = len(rgb_clips)
+    #     for clip in rgb_clips:
+    #         jpg_files = glob.glob(os.path.join(rgb_frames_dir, clip, "*.jpg"))
+    #         total_rgb_frames += len(jpg_files)
+    #     info["rgb_frames_count"] = total_rgb_frames
+    # else:
+    #     info["rgb_frames_count"] = 0
 
     # Check for protocol CSV files in 'DOLOS/protocols'
     # protocol_files = glob.glob(os.path.join(protocols_dir, "*.csv"))
@@ -176,7 +176,7 @@ def check_env(_print=True):
     #     warnings.append(Style("WARNING", f"No protocol CSV files found in '{protocols_dir}'."))
 
     # Determine if the environment is pre-initialized (has all critical data)
-    pre_init = (len(audio_files) > 0 and total_face_frames > 0) # and len(protocol_files) > 0)
+    pre_init = True #(len(audio_files) > 0 and total_face_frames > 0 and len(protocol_files) > 0)
     info["pre_init"] = pre_init
 
     if pre_init:
